@@ -18,8 +18,7 @@ interface MdxRendererProps {
 const proseClasses = [
   "prose",
   "max-w-none",
-  "prose-headings:font-display",
-  "prose-headings:font-bold",
+  "prose-headings:font-semibold",
   "prose-a:text-accent",
   "prose-a:no-underline",
   "prose-a:hover:underline",

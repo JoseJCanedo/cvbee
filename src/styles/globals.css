@@ -9,22 +9,24 @@
 
 :root {
   /* Honey gold — primary accent */
-  --accent: oklch(0.72 0.18 75);
-  --accent-foreground: oklch(0.12 0.02 75);
+  --accent: #f3a20b;
+  /* Accent used as text: darker for contrast on light backgrounds */
+  --accent-text: #9a4318;
+  --accent-foreground: #252122;
 
   /* Deep amber — secondary accent */
-  --amber-deep: oklch(0.58 0.16 60);
+  --amber-deep: #c2541f;
 
   /* Background tones */
   --background: oklch(0.97 0.01 80);
-  --foreground: oklch(0.14 0.02 60);
+  --foreground: #252122;
 
   /* Card / surface */
   --card: oklch(0.99 0.005 80);
   --card-foreground: oklch(0.14 0.02 60);
 
   /* Muted text */
-  --muted: oklch(0.55 0.03 75);
+  --muted: oklch(0.47 0.03 75);
 
   /* Border */
   --border: oklch(0.88 0.03 75);
@@ -35,7 +37,8 @@
 }
 
 .dark {
-  --accent: oklch(0.78 0.19 75);
+  --accent: #f7ae28;
+  --accent-text: #f7ae28;
   --accent-foreground: oklch(0.10 0.02 75);
 
   --background: oklch(0.10 0.015 60);
@@ -44,7 +47,7 @@
   --card: oklch(0.14 0.015 60);
   --card-foreground: oklch(0.93 0.02 75);
 
-  --muted: oklch(0.55 0.04 75);
+  --muted: oklch(0.72 0.03 75);
 
   --border: oklch(0.25 0.03 60);
 
@@ -53,15 +56,11 @@
 }
 
 /* ─────────────────────────────────────────────
-   Typography
-   Display: Syne (geometric, modern)
-   Body: DM Sans (clean, warm)
+   Typography: HeroUI default (system sans-serif)
    ───────────────────────────────────────────── */
 
-@import url("https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&display=swap");
-
 html {
-  font-family: "DM Sans", sans-serif;
+  font-family: var(--font-sans);
   scroll-behavior: smooth;
 }
 
@@ -69,7 +68,8 @@ h1,
 h2,
 h3,
 h4 {
-  font-family: "Syne", sans-serif;
+  font-weight: 600;
+  letter-spacing: -0.025em;
 }
 
 /* ─────────────────────────────────────────────
@@ -89,7 +89,7 @@ section {
 
 /* Accent color utility */
 .text-accent {
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 .bg-accent {
@@ -98,4 +98,9 @@ section {
 
 .border-accent {
   border-color: var(--accent);
+}
+
+:focus-visible {
+  outline: 3px solid var(--accent-text);
+  outline-offset: 2px;
 }

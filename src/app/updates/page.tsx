@@ -24,7 +24,7 @@ export default function UpdatesPage() {
             <p className="text-accent font-semibold tracking-widest text-sm uppercase mb-3">
               News &amp; Announcements
             </p>
-            <h1 className="font-display text-5xl font-bold leading-tight">
+            <h1 className="text-4xl font-semibold tracking-tight leading-tight">
               CVBA Updates
             </h1>
           </div>

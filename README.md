@@ -50,67 +50,10 @@ Open [http://localhost:3000](http://localhost:3000).
 
 ## Managing Content
 
-### Officers & Meeting Info
+Site text lives in `content/`. See [CONTRIBUTING.md](CONTRIBUTING.md). Officers, locations, counties,
+dues, swarm phone and the marketplace switch are in `src/lib/constants.ts`.
 
-Edit `src/lib/constants.ts` — all officer names, titles, emails, and meeting details live here. No code changes needed elsewhere.
-
-### Posting Updates
-
-Add a new `.mdx` file to `src/content/updates/`:
-
-```
-src/content/updates/2025-06-01-my-post-title.mdx
-```
-
-Frontmatter format:
-
-```mdx
----
-title: "Spring Inspection Results"
-date: "2025-06-01"
-excerpt: "A brief summary shown on the updates listing page."
-author: "Carlos"
----
-
-Your **markdown** content here. You can also use React components.
-```
-
-The filename becomes the URL slug: `/updates/2025-06-01-my-post-title`
-
-Posts are sorted by date (newest first) automatically.
-
----
-
-## Project Structure
-
-```
-src/
-  app/
-    layout.tsx          # Root layout + theme provider
-    page.tsx            # Homepage (assembles all sections)
-    updates/
-      page.tsx          # All updates listing
-      [slug]/
-        page.tsx        # Individual post page
-  components/
-    NavBar.tsx
-    HeroSection.tsx
-    OfficersSection.tsx
-    MeetingSection.tsx
-    UpdatesPreview.tsx
-    UpdateCard.tsx
-    HexBackground.tsx
-    MdxRenderer.tsx
-    ThemeToggle.tsx
-    Footer.tsx
-  content/
-    updates/            # Add .mdx files here
-  lib/
-    constants.ts        # Officers data, meeting info
-    mdx.ts              # MDX file reading helpers
-  styles/
-    globals.css
-```
+Contact form settings are listed in `.env.example`.
 
 ---
 

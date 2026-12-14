@@ -3,23 +3,16 @@ import NavBar from "@/components/NavBar";
 import Footer from "@/components/Footer";
 import HexBackground from "@/components/HexBackground";
 import Link from "next/link";
+import BoardSection from "@/components/BoardSection";
 import OfficerCard from "@/components/OfficerCard";
-import { OFFICERS } from "@/lib/constants";
+import { getPage } from "@/lib/pages";
+import { COUNTIES, OFFICERS } from "@/lib/constants";
 
 export const metadata: Metadata = {
-  title: "About | Chattahoochee Valley Beekeepers Association",
+  title: "About",
   description:
     "Learn about the Chattahoochee Valley Beekeepers Association — Columbus, Georgia's premier beekeeping community serving the greater Chattahoochee Valley region.",
 };
-
-const COUNTIES = [
-  "Muscogee County",
-  "Harris County",
-  "Stewart County",
-  "Talbot County",
-  "Lee County",
-  "Russell County",
-];
 
 const ACTIVITIES = [
   {
@@ -101,7 +94,7 @@ export default function AboutPage() {
                 {/* <span className="inline-block w-8 h-px bg-accent" /> */}
                 About The Club
               </p>
-              <h1 className="font-display text-5xl md:text-6xl font-extrabold leading-tight tracking-tight mb-6">
+              <h1 className="text-4xl font-semibold leading-tight tracking-tight mb-6">
                 Columbus Georgia&apos;s{" "}
                 <span className="text-accent">Premier Beekeeping</span>{" "}
                 Community
@@ -116,7 +109,7 @@ export default function AboutPage() {
               </p>
               <div className="flex flex-wrap gap-4">
                 <Link
-                  href="/#meetings"
+                  href="/events"
                   className="inline-flex items-center gap-2 px-6 py-3 bg-accent text-accent-foreground font-semibold rounded-lg hover:opacity-90 transition-opacity text-sm"
                 >
                   Attend a Meeting
@@ -141,7 +134,7 @@ export default function AboutPage() {
               <p className="text-accent font-semibold tracking-widest text-sm uppercase mb-3">
                 Who We Are
               </p>
-              <h2 className="font-display text-4xl font-bold mb-4">
+              <h2 className="text-3xl font-semibold tracking-tight mb-4">
                 Our Mission
               </h2>
               <p className="text-foreground/70 leading-relaxed max-w-2xl">
@@ -160,7 +153,7 @@ export default function AboutPage() {
                 >
                   <div className="flex items-center gap-2 text-accent mb-3">
                     <CheckIcon />
-                    <p className="font-display font-semibold">{activity.title}</p>
+                    <p className="font-semibold">{activity.title}</p>
                   </div>
                   <p className="text-sm text-foreground/70 leading-relaxed">
                     {activity.description}
@@ -168,6 +161,13 @@ export default function AboutPage() {
                 </div>
               ))}
             </div>
+          </div>
+        </section>
+
+        <section className="py-24">
+          <div className="max-w-2xl mx-auto px-6">
+            <h2 className="text-3xl font-semibold tracking-tight mb-4">{getPage("oxbow").title}</h2>
+            <p className="text-foreground/70 leading-relaxed">{getPage("oxbow").content}</p>
           </div>
         </section>
 
@@ -180,7 +180,7 @@ export default function AboutPage() {
                 <p className="text-accent font-semibold tracking-widest text-sm uppercase mb-3">
                   Where We Serve
                 </p>
-                <h2 className="font-display text-4xl font-bold mb-4">
+                <h2 className="text-3xl font-semibold tracking-tight mb-4">
                   Serving the Chattahoochee Valley Region
                 </h2>
                 <p className="text-foreground/70 leading-relaxed">
@@ -194,10 +194,10 @@ export default function AboutPage() {
               <div className="p-6 rounded-xl border border-border bg-card">
                 <div className="flex items-center gap-2 text-accent mb-5">
                   <MapPinIcon />
-                  <p className="font-display font-semibold text-lg">Counties Served</p>
+                  <p className="font-semibold text-lg">Counties Served</p>
                 </div>
                 <ul className="space-y-3">
-                  {COUNTIES.map((county) => (
+                  {Object.entries(COUNTIES).flatMap(([state, names]) => names.map((n) => `${n} County, ${state}`)).map((county) => (
                     <li key={county} className="flex items-center gap-3">
                       <span className="text-accent shrink-0">
                         <CheckIcon />
@@ -219,7 +219,7 @@ export default function AboutPage() {
               <p className="text-accent font-semibold tracking-widest text-sm uppercase mb-3">
                 Leadership
               </p>
-              <h2 className="font-display text-4xl font-bold">
+              <h2 className="text-3xl font-semibold tracking-tight">
                 Meet Our Officers
               </h2>
             </div>
@@ -233,7 +233,7 @@ export default function AboutPage() {
 
           </div>
         </section>
-        );
+        <BoardSection />
       </main>
       <Footer />
     </>

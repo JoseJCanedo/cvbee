@@ -6,7 +6,7 @@
 import Link from "next/link";
 import { Card } from "@heroui/react";
 import type { PostMeta } from "@/lib/mdx";
-import { formatDate } from "@/lib/mdx";
+import { formatDate } from "@/lib/format";
 
 interface UpdateCardProps {
   post: PostMeta;
@@ -24,7 +24,7 @@ export default function UpdateCard({ post }: UpdateCardProps) {
           </p>
 
           {/* Title */}
-          <h3 className="font-display font-bold text-lg leading-snug group-hover:text-accent transition-colors">
+          <h3 className="font-semibold text-lg leading-snug group-hover:text-accent transition-colors">
             {post.title}
           </h3>
 

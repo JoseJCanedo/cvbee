@@ -46,7 +46,7 @@ export default function OfficerCard({ officer }: OfficerCardProps) {
 
         {/* Name & title */}
         <div>
-          <p className="font-display font-bold text-lg leading-tight">{officer.name}</p>
+          <p className="font-bold text-lg leading-tight">{officer.name}</p>
           <p className="text-sm text-muted mt-1">{officer.title}</p>
         </div>
 

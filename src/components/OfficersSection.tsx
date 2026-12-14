@@ -11,7 +11,7 @@ export default function OfficersSection() {
           <p className="text-accent font-semibold tracking-widest text-sm uppercase mb-3">
             Leadership
           </p>
-          <h2 className="font-display text-4xl font-bold">
+          <h2 className="text-3xl font-semibold tracking-tight">
             Meet Our Officers
           </h2>
         </div>

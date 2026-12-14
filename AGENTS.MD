@@ -33,42 +33,16 @@ The site has no database. All content is file-based: constants in TypeScript, po
 ## Project Structure
 
 ```
-src/
-  app/                        # Next.js App Router pages
-    layout.tsx                # Root layout — ThemeProvider + HeroUIProvider
-    page.tsx                  # Homepage — assembles section components
-    products/
-      page.tsx                # Member marketplace page
-    updates/
-      page.tsx                # All posts listing
-      [slug]/
-        page.tsx              # Individual MDX post
-  components/                 # One component per file. No exceptions.
-    CategoryChip.tsx          # Toggleable filter chip button
-    Footer.tsx                # Site footer
-    HeroSection.tsx           # Above-the-fold hero
-    HexBackground.tsx         # SVG honeycomb grid motif
-    MarketFilter.tsx          # Client: chip state + filtered member grid
-    MdxRenderer.tsx           # Wraps next-mdx-remote for post rendering
-    MeetingSection.tsx        # Meeting schedule and location
-    MemberCard.tsx            # Single marketplace member listing card
-    NavBar.tsx                # Fixed top nav with mobile drawer
-    OfficerCard.tsx           # Single officer card with avatar
-    OfficersSection.tsx       # Grid of officer cards
-    ThemeToggle.tsx           # Dark/light mode toggle button
-    UpdateCard.tsx            # Single post preview card
-    UpdatesPreview.tsx        # Homepage section: latest 3 posts
-  content/
-    updates/                  # MDX post files — one file per post
-  data/
-    members-market.json       # Marketplace member listings
-  lib/
-    constants.ts              # Site-wide constants: officers, meetings, nav
-    market.ts                 # MarketMember type, MARKET_CATEGORIES
-    mdx.ts                    # MDX file reading helpers: getAllPosts, getPostBySlug
-  styles/
-    globals.css               # Tailwind import, CSS variables, typography
+content/          # All site text as Markdown: updates, events, pages, alerts, resources, newsletters
+scripts/          # validate-content.mjs (runs before every build)
+src/app/          # App Router pages, api/contact, robots.ts, sitemap.ts
+src/components/   # One component per file
+src/lib/          # constants.ts, content.ts and per-collection loaders
+src/data/         # members-market.json
+src/styles/       # globals.css
 ```
+
+See CONTRIBUTING.md for content fields.
 
 ---
 
@@ -113,7 +87,7 @@ All colors are defined as CSS custom properties in `src/styles/globals.css`. **A
 | `--hex-stroke` | Accent at 25% opacity | Accent at 20% opacity | SVG hex stroke |
 
 **Tailwind utility classes for these variables** (defined in globals.css):
-- `text-accent` — applies `--accent` color
+- `text-accent` — applies `--accent-text`, a darker accent that stays readable
 - `bg-accent` — applies `--accent` as background
 - `border-accent` — applies `--accent` as border color
 
@@ -121,24 +95,16 @@ For other variables, use inline styles: `style={{ color: "var(--muted)" }}` or r
 
 ### Typography
 
-| Font | Family | Usage |
-|---|---|---|
-| **Syne** | `font-family: "Syne", sans-serif` | All headings: h1–h4, section titles, card titles. Bold/extrabold weights. |
-| **DM Sans** | `font-family: "DM Sans", sans-serif` | All body text, UI labels, nav links, metadata. |
+Follow HeroUI's default typography: the system sans-serif stack (`var(--font-sans)`), no web fonts.
 
-Both fonts are loaded from Google Fonts in `globals.css`. They do not need to be imported again in components.
-
-In `globals.css`, `h1`–`h4` automatically use Syne. For headings inside components that use Tailwind classes, apply `font-display` — however, note that `font-display` is **not** a Tailwind default class. Use the inline style or a custom class if needed, or just write `style={{ fontFamily: "Syne, sans-serif" }}`.
-
-**Typographic scale patterns used in this project:**
-
-- Page eyebrow / section label: `text-xs uppercase tracking-widest font-semibold text-accent`
-- Section heading: `text-4xl font-bold` (Syne)
-- Page H1: `text-5xl font-bold` (Syne)
-- Hero H1: `text-6xl md:text-7xl font-extrabold leading-[0.95] tracking-tight` (Syne)
-- Body / description: `text-base text-foreground/70 leading-relaxed`
-- Card body: `text-sm text-foreground/75 leading-relaxed`
-- Meta / muted label: `text-xs text-muted` or `text-sm text-muted`
+| Level | Classes |
+|---|---|
+| h1 | `text-4xl font-semibold tracking-tight` (36px) |
+| h2 | `text-3xl font-semibold tracking-tight` (30px) |
+| h3 | `text-2xl font-semibold` (24px), or `text-lg` for card titles |
+| Eyebrow | `text-xs uppercase tracking-widest font-semibold text-accent` |
+| Body | `text-base text-foreground/70 leading-relaxed` |
+| Meta | `text-sm text-muted` |
 
 ### Spacing & Layout
 
@@ -207,7 +173,7 @@ Every homepage section follows this pattern:
       <p className="text-accent font-semibold tracking-widest text-sm uppercase mb-3">
         Eyebrow Label
       </p>
-      <h2 className="font-display text-4xl font-bold">
+      <h2 className="text-3xl font-semibold tracking-tight">
         Section Heading
       </h2>
     </div>
@@ -272,23 +238,11 @@ Single source of truth for:
 
 When building a new page or section that needs site-level data, import from here rather than hardcoding values.
 
-### MDX Posts (`src/content/updates/*.mdx`)
+### Markdown content (`content/`)
 
-Frontmatter schema:
-```mdx
----
-title: "Post Title"
-date: "YYYY-MM-DD"
-excerpt: "One or two sentence summary shown on listing pages."
-author: "Author Name"
----
-```
-
-Helper functions in `src/lib/mdx.ts`:
-- `getAllPosts()` — returns all `PostMeta[]` sorted newest first (no content)
-- `getPostBySlug(slug)` — returns full `Post` including raw MDX content string
-- `getAllPostSlugs()` — returns string array for `generateStaticParams`
-- `formatDate(dateStr)` — formats `"YYYY-MM-DD"` → `"June 1, 2025"`
+Fields are documented in CONTRIBUTING.md and enforced by `scripts/validate-content.mjs`.
+Loaders in `src/lib/` read the filesystem, so client components may import only their types.
+Use `formatDate` / `formatTime` from `src/lib/format.ts`.
 
 ### Marketplace Data (`src/data/members-market.json`)
 

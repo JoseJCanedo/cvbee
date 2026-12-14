@@ -4,7 +4,8 @@ import Link from "next/link";
 import NavBar from "@/components/NavBar";
 import Footer from "@/components/Footer";
 import MdxRenderer from "@/components/MdxRenderer";
-import { getPostBySlug, getAllPostSlugs, formatDate } from "@/lib/mdx";
+import { getPostBySlug, getAllPostSlugs } from "@/lib/mdx";
+import { formatDate } from "@/lib/format";
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -51,7 +52,7 @@ export default async function PostPage({ params }: PageProps) {
             <p className="text-accent text-sm font-semibold tracking-widest uppercase mb-3">
               {post.author && `By ${post.author} · `}{formatDate(post.date)}
             </p>
-            <h1 className="font-display text-4xl font-bold leading-tight mb-4">
+            <h1 className="text-4xl font-semibold tracking-tight leading-tight mb-4">
               {post.title}
             </h1>
             {post.excerpt && (

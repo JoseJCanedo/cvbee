@@ -37,7 +37,7 @@ export default function MemberCard({ member }: MemberCardProps) {
 
         {/* Header: name + location */}
         <div>
-          <h3 className="font-display font-bold text-lg leading-tight">{displayName}</h3>
+          <h3 className="font-semibold text-lg leading-tight">{displayName}</h3>
           {subName && (
             <p className="text-sm text-muted mt-0.5">{subName}</p>
           )}

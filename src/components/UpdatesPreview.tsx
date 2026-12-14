@@ -17,7 +17,7 @@ export default function UpdatesPreview({ posts }: UpdatesPreviewProps) {
             <p className="text-accent font-semibold tracking-widest text-sm uppercase mb-3">
               News &amp; Announcements
             </p>
-            <h2 className="font-display text-4xl font-bold">
+            <h2 className="text-3xl font-semibold tracking-tight">
               Latest Updates
             </h2>
           </div>
